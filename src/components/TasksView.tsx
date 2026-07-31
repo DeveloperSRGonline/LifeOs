@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Kanban, ListFilter, CheckCircle2, Circle, Clock, Tag } from 'lucide-react';
 import { useTasks } from '../context/TasksContext';
 import { LifeTask, TaskPriority } from '../types';
+import { TaskQuickInput } from './TaskQuickInput';
 
 interface TasksViewProps {
   onOpenTaskDetail: (task: LifeTask) => void;
@@ -38,6 +39,21 @@ export const TasksView: React.FC<TasksViewProps> = ({ onOpenTaskDetail, filterVi
 
   return (
     <div className="space-y-6">
+      {/* Quick Add Bar with Custom Mini Calendar Overlay, Priority & Tags */}
+      <TaskQuickInput
+        defaultDueDate={todayStr}
+        placeholder="Add task to Board... (Select custom date, priority, or type #tags)"
+        onAddTask={(newTask) => {
+          addTask({
+            title: newTask.title,
+            dueDate: newTask.dueDate,
+            priority: newTask.priority,
+            tags: newTask.tags,
+            status: 'todo',
+            listId: selectedListId === 'all' || selectedListId === 'inbox' ? null : selectedListId,
+          });
+        }}
+      />
       {/* Top Header & List Tabs */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-[#0e121a] border border-[#1c2433] p-4 rounded-2xl shadow-xl">
         <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
