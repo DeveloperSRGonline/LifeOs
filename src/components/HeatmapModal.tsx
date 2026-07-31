@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, Calendar, Clock, Plus } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { X, Calendar, Clock } from 'lucide-react';
 import { useSyllabus } from '../context/SyllabusContext';
 
 interface HeatmapModalProps {
@@ -8,8 +8,14 @@ interface HeatmapModalProps {
 }
 
 export const HeatmapModal: React.FC<HeatmapModalProps> = ({ dateString, onClose }) => {
-  const { logs, modules, logManualActivity } = useSyllabus();
-  const [selectedTaskId, setSelectedTaskId] = useState<string>('');
+  const { logs } = useSyllabus();
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, []);
 
   // Logs for this specific date
   const dayLogs = logs.filter((l) => l.dateString === dateString && l.action === 'completed');
@@ -20,55 +26,6 @@ export const HeatmapModal: React.FC<HeatmapModalProps> = ({ dateString, onClose 
     day: 'numeric',
     year: 'numeric',
   });
-
-  // Flatten all tasks for quick retroactive logging
-  const allTasksList = React.useMemo(() => {
-    const list: {
-      taskId: string;
-      taskTitle: string;
-      sectionId: string;
-      sectionTitle: string;
-      moduleId: string;
-      moduleTitle: string;
-    }[] = [];
-
-    modules.forEach((mod) => {
-      mod.sections.forEach((sec) => {
-        sec.topics.forEach((top) => {
-          top.tasks.forEach((t) => {
-            list.push({
-              taskId: t.id,
-              taskTitle: t.title,
-              sectionId: sec.id,
-              sectionTitle: sec.title,
-              moduleId: mod.id,
-              moduleTitle: mod.title,
-            });
-          });
-        });
-      });
-    });
-
-    return list;
-  }, [modules]);
-
-  const handleManualAdd = () => {
-    if (!selectedTaskId) return;
-    const target = allTasksList.find((t) => t.taskId === selectedTaskId);
-    if (!target) return;
-
-    logManualActivity(
-      target.taskId,
-      target.taskTitle,
-      target.sectionId,
-      target.sectionTitle,
-      target.moduleId,
-      target.moduleTitle,
-      dateString
-    );
-
-    setSelectedTaskId('');
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
@@ -97,9 +54,9 @@ export const HeatmapModal: React.FC<HeatmapModalProps> = ({ dateString, onClose 
         </div>
 
         {/* List of Tasks completed on this date */}
-        <div className="max-h-60 overflow-y-auto space-y-2.5 pr-1 scrollbar-thin scrollbar-thumb-slate-700">
+        <div className="max-h-72 overflow-y-auto space-y-2.5 pr-1 scrollbar-thin scrollbar-thumb-slate-700">
           {dayLogs.length === 0 ? (
-            <div className="text-center py-6 text-slate-500 text-xs font-mono">
+            <div className="text-center py-8 text-slate-500 text-xs font-mono">
               No completed topics recorded on this date.
             </div>
           ) : (
@@ -131,46 +88,6 @@ export const HeatmapModal: React.FC<HeatmapModalProps> = ({ dateString, onClose 
               );
             })
           )}
-        </div>
-
-        {/* Retroactive Log Section */}
-        <div className="pt-3 border-t border-[#1c2433] space-y-2 font-mono">
-          <label className="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
-            <Plus className="w-3.5 h-3.5 text-violet-400" />
-            Retroactively log completed topic for this date:
-          </label>
-          
-          <div className="flex gap-2">
-            <select
-              value={selectedTaskId}
-              onChange={(e) => setSelectedTaskId(e.target.value)}
-              className="flex-1 bg-[#07090e] border border-[#1c2433] focus:border-violet-500 text-xs text-slate-200 rounded-xl px-3 py-2 outline-none font-sans"
-            >
-              <option value="">Select a topic to log...</option>
-              {allTasksList.map((t) => (
-                <option key={t.taskId} value={t.taskId}>
-                  [{t.moduleTitle.split(' ')[0]}] {t.taskTitle}
-                </option>
-              ))}
-            </select>
-
-            <button
-              onClick={handleManualAdd}
-              disabled={!selectedTaskId}
-              className="px-3.5 py-2 text-xs font-bold text-white bg-violet-600 hover:bg-violet-500 disabled:opacity-40 rounded-xl transition-colors shadow-md shadow-violet-600/20"
-            >
-              Log
-            </button>
-          </div>
-        </div>
-
-        <div className="flex justify-end pt-2 font-mono">
-          <button
-            onClick={onClose}
-            className="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-[#151b26] rounded-xl transition-colors border border-[#1c2433]"
-          >
-            Close
-          </button>
         </div>
 
       </div>

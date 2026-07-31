@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Calendar,
   Inbox,
@@ -20,6 +20,7 @@ import {
   Search
 } from 'lucide-react';
 import { useSyllabus } from '../context/SyllabusContext';
+import { AppVisibilityConfig } from './SettingsView';
 
 export type NavFeature = 
   | 'today' 
@@ -57,56 +58,106 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const notesCount = Object.values(taskNotes).filter(n => n?.trim()).length;
   const bookmarksCount = bookmarkedTaskIds.size;
 
-  interface NavGroup {
-    title?: string;
-    items: {
-      id: NavFeature;
-      label: string;
-      icon: React.ElementType;
-      badge?: string | number | null;
-    }[];
+  // Track app feature visibility preferences
+  const [visibility, setVisibility] = useState<AppVisibilityConfig>(() => {
+    try {
+      const saved = localStorage.getItem('lifeos_settings_visibility');
+      return saved ? JSON.parse(saved) : {
+        showHabits: true,
+        showClock: true,
+        showRoadmap: true,
+        showBookmarks: true,
+        showNotes: true,
+        showAnalytics: true,
+        showEisenhower: true,
+        showReview: true,
+      };
+    } catch {
+      return {
+        showHabits: true,
+        showClock: true,
+        showRoadmap: true,
+        showBookmarks: true,
+        showNotes: true,
+        showAnalytics: true,
+        showEisenhower: true,
+        showReview: true,
+      };
+    }
+  });
+
+  useEffect(() => {
+    const handleSettingsUpdate = () => {
+      try {
+        const saved = localStorage.getItem('lifeos_settings_visibility');
+        if (saved) setVisibility(JSON.parse(saved));
+      } catch {
+        // fallback
+      }
+    };
+    window.addEventListener('lifeos_settings_updated', handleSettingsUpdate);
+    return () => window.removeEventListener('lifeos_settings_updated', handleSettingsUpdate);
+  }, []);
+
+  interface NavItem {
+    id: NavFeature;
+    label: string;
+    icon: React.ElementType;
+    badge?: string | number | null;
+    visible?: boolean;
   }
 
-  const navGroups: NavGroup[] = [
+  interface NavGroup {
+    title?: string;
+    items: NavItem[];
+  }
+
+  const rawNavGroups: NavGroup[] = [
     {
       items: [
-        { id: 'today', label: 'Today', icon: Calendar },
-        { id: 'inbox', label: 'Inbox', icon: Inbox },
-        { id: 'next7', label: 'Next 7 Days', icon: CalendarDays },
+        { id: 'today', label: 'Today', icon: Calendar, visible: true },
+        { id: 'inbox', label: 'Inbox', icon: Inbox, visible: true },
+        { id: 'next7', label: 'Next 7 Days', icon: CalendarDays, visible: true },
       ]
     },
     {
       title: 'PRODUCTIVITY',
       items: [
-        { id: 'tasks', label: 'Task Boards', icon: Kanban },
-        { id: 'habits', label: 'Habit Tracker', icon: Flame, badge: streakStats.currentStreak > 0 ? `${streakStats.currentStreak}d` : null },
-        { id: 'clock', label: 'Clock Hub', icon: Clock },
+        { id: 'tasks', label: 'Task Boards', icon: Kanban, visible: true },
+        { id: 'habits', label: 'Habit Tracker', icon: Flame, badge: streakStats.currentStreak > 0 ? `${streakStats.currentStreak}d` : null, visible: visibility.showHabits },
+        { id: 'clock', label: 'Clock Hub', icon: Clock, visible: visibility.showClock },
       ]
     },
     {
       title: 'LEARNING & NOTES',
       items: [
-        { id: 'syllabus', label: 'Roadmap', icon: BookOpen },
-        { id: 'bookmarks', label: 'Bookmarks', icon: Star, badge: bookmarksCount > 0 ? bookmarksCount : null },
-        { id: 'notes', label: 'Study Notes', icon: FileText, badge: notesCount > 0 ? notesCount : null },
+        { id: 'syllabus', label: 'Roadmap', icon: BookOpen, visible: visibility.showRoadmap },
+        { id: 'bookmarks', label: 'Bookmarks', icon: Star, badge: bookmarksCount > 0 ? bookmarksCount : null, visible: visibility.showBookmarks },
+        { id: 'notes', label: 'Study Notes', icon: FileText, badge: notesCount > 0 ? notesCount : null, visible: visibility.showNotes },
       ]
     },
     {
       title: 'INSIGHTS & PLANNING',
       items: [
-        { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-        { id: 'eisenhower', label: 'Eisenhower Matrix', icon: Grid },
-        { id: 'review', label: 'Daily Review', icon: ClipboardList },
+        { id: 'analytics', label: 'Analytics', icon: BarChart3, visible: visibility.showAnalytics },
+        { id: 'eisenhower', label: 'Eisenhower Matrix', icon: Grid, visible: visibility.showEisenhower },
+        { id: 'review', label: 'Daily Review', icon: ClipboardList, visible: visibility.showReview },
       ]
     },
     {
       title: 'SYSTEM',
       items: [
-        { id: 'settings', label: 'Settings', icon: Settings },
-        { id: 'backup', label: 'Backup & Restore', icon: Database },
+        { id: 'settings', label: 'Settings', icon: Settings, visible: true },
+        { id: 'backup', label: 'Backup & Restore', icon: Database, visible: true },
       ]
     }
   ];
+
+  // Filter items by visibility
+  const navGroups = rawNavGroups.map(group => ({
+    ...group,
+    items: group.items.filter(item => item.visible !== false)
+  })).filter(group => group.items.length > 0);
 
   return (
     <aside 
@@ -125,9 +176,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <div className="flex flex-col">
                 <span className="text-sm font-bold text-slate-100 tracking-tight leading-none font-sans">
                   LifeOS
-                </span>
-                <span className="text-[10px] text-violet-400 font-mono font-medium mt-0.5">
-                  v2.0 • Personal Hub
                 </span>
               </div>
             </div>
@@ -253,4 +301,3 @@ export const Sidebar: React.FC<SidebarProps> = ({
     </aside>
   );
 };
-

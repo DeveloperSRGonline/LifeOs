@@ -49,17 +49,9 @@ export const Header: React.FC<HeaderProps> = ({ onOpenExportImport, onToggleMobi
                   <Sparkles className="w-4 h-4 text-white animate-pulse" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h1 className="text-base sm:text-lg font-bold text-slate-100 tracking-tight font-sans">
-                      Master Engineering Syllabus
-                    </h1>
-                    <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono font-semibold bg-violet-500/10 text-violet-300 border border-violet-500/20 rounded-full">
-                      2026 Edition
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-slate-400 hidden sm:block">
-                    Full-Stack • Gen AI • DevOps • System Design • DSA • CS Fundamentals
-                  </p>
+                  <h1 className="text-base sm:text-lg font-bold text-slate-100 tracking-tight font-sans">
+                    Engineering & AI Hub
+                  </h1>
                 </div>
               </div>
             </div>

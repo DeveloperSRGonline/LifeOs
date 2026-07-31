@@ -181,18 +181,7 @@ const MainAppContent: React.FC = () => {
 
         </main>
 
-        {/* Footer */}
-        <footer className="border-t border-[#1c2433] bg-[#0e121a] py-6 mt-12 text-center text-xs text-slate-400">
-          <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
-            <div className="flex items-center gap-2 text-slate-300">
-              <Terminal className="w-4 h-4 text-violet-400" />
-              <span>LifeOS v2.0 • Personal Life & Engineering Hub</span>
-            </div>
-            <div className="text-slate-400 text-[11px]">
-              Offline-First LocalStorage Sync • Dark Violet Aesthetic
-            </div>
-          </div>
-        </footer>
+
       </div>
 
       {/* Task Detail Slide-in Panel */}
