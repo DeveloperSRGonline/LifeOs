@@ -1,0 +1,6 @@
+{
+  "name": "Master Engineering Syllabus Tracker",
+  "description": "Comprehensive tracking dashboard for full-stack web engineering, Gen AI, DevOps, system design, DSA, and computer science foundations with GitHub-style contribution heatmaps, analytics, and local persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
