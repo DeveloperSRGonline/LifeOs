@@ -1,25 +1,45 @@
 import React, { useState } from 'react';
 import { SyllabusProvider } from './context/SyllabusContext';
+import { TasksProvider } from './context/TasksContext';
+import { HabitsProvider } from './context/HabitsContext';
+import { ClockProvider } from './context/ClockContext';
+
 import { Header } from './components/Header';
 import { Sidebar, NavFeature } from './components/Sidebar';
+import { SpotlightSearch } from './components/SpotlightSearch';
+import { TodayView } from './components/TodayView';
+import { TasksView } from './components/TasksView';
+import { TaskDetailPanel } from './components/TaskDetailPanel';
+import { HabitsView } from './components/HabitsView';
+import { ClockHub } from './components/ClockHub';
+import { EisenhowerMatrix } from './components/EisenhowerMatrix';
+import { DailyReview } from './components/DailyReview';
+import { SettingsView } from './components/SettingsView';
+
 import { ContributionHeatmap } from './components/ContributionHeatmap';
 import { SearchBarAndFilters } from './components/SearchBarAndFilters';
 import { SyllabusTree } from './components/SyllabusTree';
 import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { BookmarksView } from './components/BookmarksView';
 import { NotesView } from './components/NotesView';
-import { StreakView } from './components/StreakView';
 import { HeatmapModal } from './components/HeatmapModal';
 import { NoteModal } from './components/NoteModal';
 import { ExportImportModal } from './components/ExportImportModal';
 import { Terminal } from 'lucide-react';
+import { LifeTask } from './types';
 
 const MainAppContent: React.FC = () => {
-  const [activeFeature, setActiveFeature] = useState<NavFeature>('syllabus');
+  const [activeFeature, setActiveFeature] = useState<NavFeature>('today');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
-  // Search & Filters state
+  // Spotlight Search
+  const [isSpotlightOpen, setIsSpotlightOpen] = useState(false);
+
+  // Task Detail Slide-in Panel
+  const [selectedTaskForDetail, setSelectedTaskForDetail] = useState<LifeTask | null>(null);
+
+  // Search & Filters state for Roadmap
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState<'all' | 'incomplete' | 'completed' | 'bookmarked' | 'hasNotes'>('all');
   const [selectedModuleId, setSelectedModuleId] = useState('all');
@@ -41,9 +61,10 @@ const MainAppContent: React.FC = () => {
         }}
         isCollapsed={isSidebarCollapsed}
         setIsCollapsed={setIsSidebarCollapsed}
+        onOpenSpotlight={() => setIsSpotlightOpen(true)}
       />
 
-      {/* Main Content Layout Container (offset by sidebar width) */}
+      {/* Main Content Layout Container */}
       <div 
         className={`flex-1 flex flex-col transition-all duration-300 ${
           isSidebarCollapsed ? 'md:ml-16' : 'md:ml-64'
@@ -58,36 +79,34 @@ const MainAppContent: React.FC = () => {
         {/* Dynamic Feature Views */}
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
           
-          {/* Dashboard / Overview View */}
-          {activeFeature === 'dashboard' && (
-            <div className="space-y-6">
-              <ContributionHeatmap onSelectDate={(d) => setSelectedHeatmapDate(d)} />
-              <AnalyticsDashboard />
-            </div>
+          {/* Today Overview */}
+          {activeFeature === 'today' && (
+            <TodayView
+              onNavigate={(feat) => setActiveFeature(feat)}
+              onOpenTaskDetail={(t) => setSelectedTaskForDetail(t)}
+            />
           )}
 
-          {/* Syllabus View */}
+          {/* Inbox / Task Boards / Next 7 Days */}
+          {(activeFeature === 'inbox' || activeFeature === 'tasks' || activeFeature === 'next7') && (
+            <TasksView
+              onOpenTaskDetail={(t) => setSelectedTaskForDetail(t)}
+              filterView={activeFeature === 'inbox' ? 'inbox' : activeFeature === 'next7' ? 'next7' : 'all'}
+            />
+          )}
+
+          {/* Habit Tracker */}
+          {activeFeature === 'habits' && (
+            <HabitsView />
+          )}
+
+          {/* Clock Hub (Pomodoro / Focus / Stopwatch) */}
+          {activeFeature === 'clock' && (
+            <ClockHub />
+          )}
+
+          {/* Roadmap (Engineering Syllabus) */}
           {activeFeature === 'syllabus' && (
-            <div className="space-y-6">
-              <SearchBarAndFilters
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-                filterStatus={filterStatus}
-                setFilterStatus={setFilterStatus}
-                selectedModuleId={selectedModuleId}
-                setSelectedModuleId={setSelectedModuleId}
-              />
-              <SyllabusTree
-                searchQuery={searchQuery}
-                filterStatus={filterStatus}
-                selectedModuleId={selectedModuleId}
-                onOpenNoteModal={(id, title) => setNoteTaskModalInfo({ taskId: id, taskTitle: title })}
-              />
-            </div>
-          )}
-
-          {/* Search View */}
-          {activeFeature === 'search' && (
             <div className="space-y-6">
               <SearchBarAndFilters
                 searchQuery={searchQuery}
@@ -108,7 +127,20 @@ const MainAppContent: React.FC = () => {
 
           {/* Analytics View */}
           {activeFeature === 'analytics' && (
-            <AnalyticsDashboard />
+            <div className="space-y-6">
+              <ContributionHeatmap onSelectDate={(d) => setSelectedHeatmapDate(d)} />
+              <AnalyticsDashboard />
+            </div>
+          )}
+
+          {/* Eisenhower Matrix View */}
+          {activeFeature === 'eisenhower' && (
+            <EisenhowerMatrix onOpenTaskDetail={(t) => setSelectedTaskForDetail(t)} />
+          )}
+
+          {/* Daily Review */}
+          {activeFeature === 'review' && (
+            <DailyReview />
           )}
 
           {/* Bookmarks View */}
@@ -116,14 +148,14 @@ const MainAppContent: React.FC = () => {
             <BookmarksView onOpenNoteModal={(id, title) => setNoteTaskModalInfo({ taskId: id, taskTitle: title })} />
           )}
 
-          {/* Notes View */}
+          {/* Study Notes View */}
           {activeFeature === 'notes' && (
             <NotesView onOpenNoteModal={(id, title) => setNoteTaskModalInfo({ taskId: id, taskTitle: title })} />
           )}
 
-          {/* Streak View */}
-          {activeFeature === 'streak' && (
-            <StreakView onSelectDate={(d) => setSelectedHeatmapDate(d)} />
+          {/* Settings View */}
+          {activeFeature === 'settings' && (
+            <SettingsView onOpenExportImport={() => setIsExportImportOpen(true)} />
           )}
 
           {/* Backup View */}
@@ -135,7 +167,7 @@ const MainAppContent: React.FC = () => {
                 </div>
                 <h2 className="text-lg font-bold text-slate-100 font-sans">Data Backup & Sync Management</h2>
                 <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                  All your progress, completed topics, activity heatmaps, notes, and bookmarks are automatically saved to your browser's local storage. Export a JSON file anytime to back up your data or transfer it to another browser.
+                  All your LifeOS tasks, habits, clock sessions, notes, and roadmap progress are automatically cached in local storage. Export a JSON file anytime to back up or transfer your state.
                 </p>
                 <button
                   onClick={() => setIsExportImportOpen(true)}
@@ -154,14 +186,27 @@ const MainAppContent: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
             <div className="flex items-center gap-2 text-slate-300">
               <Terminal className="w-4 h-4 text-violet-400" />
-              <span>Master Engineering Roadmap & Syllabus OS</span>
+              <span>LifeOS v2.0 • Personal Life & Engineering Hub</span>
             </div>
             <div className="text-slate-400 text-[11px]">
-              Linear Darkish-Blackish Theme • Violet Accent • LocalStorage Persistence
+              Offline-First LocalStorage Sync • Dark Violet Aesthetic
             </div>
           </div>
         </footer>
       </div>
+
+      {/* Task Detail Slide-in Panel */}
+      <TaskDetailPanel
+        task={selectedTaskForDetail}
+        onClose={() => setSelectedTaskForDetail(null)}
+      />
+
+      {/* Spotlight Search Modal */}
+      <SpotlightSearch
+        isOpen={isSpotlightOpen}
+        onClose={() => setIsSpotlightOpen(false)}
+        onNavigate={(feat) => setActiveFeature(feat)}
+      />
 
       {/* Heatmap Date Detail Modal */}
       {selectedHeatmapDate && (
@@ -192,7 +237,13 @@ const MainAppContent: React.FC = () => {
 export default function App() {
   return (
     <SyllabusProvider>
-      <MainAppContent />
+      <TasksProvider>
+        <HabitsProvider>
+          <ClockProvider>
+            <MainAppContent />
+          </ClockProvider>
+        </HabitsProvider>
+      </TasksProvider>
     </SyllabusProvider>
   );
 }
