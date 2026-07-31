@@ -16,10 +16,8 @@ import {
   TrendingUp, 
   Calendar, 
   CheckCircle2, 
-  Clock, 
   Award, 
   Sparkles, 
-  Sliders,
   Target
 } from 'lucide-react';
 import { useSyllabus } from '../context/SyllabusContext';
@@ -105,7 +103,7 @@ export const AnalyticsDashboard: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         {/* Card 1: Total Completion */}
-        <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-4 shadow-xl">
+        <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
               Overall Progress
@@ -113,23 +111,23 @@ export const AnalyticsDashboard: React.FC = () => {
             <CheckCircle2 className="w-5 h-5 text-emerald-400" />
           </div>
           <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-3xl font-extrabold font-mono text-emerald-400">
+            <span className="text-3xl font-extrabold font-mono text-violet-400">
               {overallPercentage}%
             </span>
             <span className="text-xs text-slate-400 font-mono">
               {completedTasksCount} / {totalTasksCount} tasks
             </span>
           </div>
-          <div className="w-full bg-[#0d1117] rounded-full h-1.5 mt-3 overflow-hidden border border-[#30363d]">
+          <div className="w-full bg-[#07090e] rounded-full h-1.5 mt-3 overflow-hidden border border-[#1c2433]">
             <div 
-              className="bg-emerald-500 h-1.5 rounded-full transition-all duration-500"
+              className="bg-gradient-to-r from-violet-500 to-indigo-500 h-1.5 rounded-full transition-all duration-500"
               style={{ width: `${overallPercentage}%` }}
             />
           </div>
         </div>
 
         {/* Card 2: Current Velocity */}
-        <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-4 shadow-xl">
+        <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
               7-Day Velocity
@@ -150,7 +148,7 @@ export const AnalyticsDashboard: React.FC = () => {
         </div>
 
         {/* Card 3: Active Streak */}
-        <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-4 shadow-xl">
+        <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
               Current Streak
@@ -171,15 +169,15 @@ export const AnalyticsDashboard: React.FC = () => {
         </div>
 
         {/* Card 4: Estimated Date */}
-        <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-4 shadow-xl">
+        <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-4 shadow-xl">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-mono">
               Est. Graduation
             </span>
-            <Calendar className="w-5 h-5 text-indigo-400" />
+            <Calendar className="w-5 h-5 text-violet-400" />
           </div>
           <div className="mt-3">
-            <span className="text-xl font-bold font-mono text-indigo-300">
+            <span className="text-xl font-bold font-mono text-violet-300">
               {velocityStats.estimatedCompletionDate || 'N/A'}
             </span>
           </div>
@@ -194,16 +192,16 @@ export const AnalyticsDashboard: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         
         {/* Chart 1: Daily Velocity Area Chart */}
-        <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-5 shadow-xl flex flex-col">
+        <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-5 shadow-xl flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-violet-400" />
                 14-Day Study Velocity Trend
               </h3>
               <p className="text-xs text-slate-400">Completed micro-tasks per day</p>
             </div>
-            <span className="text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-violet-500/10 text-violet-400 border border-violet-500/20">
               Daily Count
             </span>
           </div>
@@ -213,26 +211,26 @@ export const AnalyticsDashboard: React.FC = () => {
               <AreaChart data={velocityChartData}>
                 <defs>
                   <linearGradient id="velocityGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.4}/>
-                    <stop offset="95%" stopColor="#10b981" stopOpacity={0.0}/>
+                    <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.4}/>
+                    <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0.0}/>
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#21262d" />
-                <XAxis dataKey="displayDate" stroke="#8b949e" tick={{ fontSize: 11 }} />
-                <YAxis stroke="#8b949e" tick={{ fontSize: 11 }} allowDecimals={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1c2433" />
+                <XAxis dataKey="displayDate" stroke="#526075" tick={{ fontSize: 11 }} />
+                <YAxis stroke="#526075" tick={{ fontSize: 11 }} allowDecimals={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#161b22',
-                    borderColor: '#30363d',
+                    backgroundColor: '#0e121a',
+                    borderColor: '#1c2433',
                     borderRadius: '12px',
-                    color: '#f0f6fc',
+                    color: '#f0f4f9',
                     fontSize: '12px',
                   }}
                 />
                 <Area 
                   type="monotone" 
                   dataKey="count" 
-                  stroke="#10b981" 
+                  stroke="#8b5cf6" 
                   strokeWidth={2}
                   fillOpacity={1} 
                   fill="url(#velocityGrad)" 
@@ -243,10 +241,10 @@ export const AnalyticsDashboard: React.FC = () => {
         </div>
 
         {/* Chart 2: Module Breakdown Bar Chart */}
-        <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-5 shadow-xl flex flex-col">
+        <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-5 shadow-xl flex flex-col">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <h3 className="text-sm font-bold text-slate-100 flex items-center gap-2">
                 <BarChart3 className="w-4 h-4 text-cyan-400" />
                 Module Task Distribution (Completed vs Remaining)
               </h3>
@@ -257,21 +255,21 @@ export const AnalyticsDashboard: React.FC = () => {
           <div className="h-64 w-full pt-2">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={moduleBreakdownData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#21262d" />
-                <XAxis dataKey="moduleName" stroke="#8b949e" tick={{ fontSize: 10 }} />
-                <YAxis stroke="#8b949e" tick={{ fontSize: 11 }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#1c2433" />
+                <XAxis dataKey="moduleName" stroke="#526075" tick={{ fontSize: 10 }} />
+                <YAxis stroke="#526075" tick={{ fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#161b22',
-                    borderColor: '#30363d',
+                    backgroundColor: '#0e121a',
+                    borderColor: '#1c2433',
                     borderRadius: '12px',
-                    color: '#f0f6fc',
+                    color: '#f0f4f9',
                     fontSize: '12px',
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px', color: '#8b949e' }} />
-                <Bar dataKey="completed" name="Completed" stackId="a" fill="#10b981" />
-                <Bar dataKey="remaining" name="Remaining" stackId="a" fill="#334155" />
+                <Legend wrapperStyle={{ fontSize: '11px', color: '#8a99ad' }} />
+                <Bar dataKey="completed" name="Completed" stackId="a" fill="#8b5cf6" />
+                <Bar dataKey="remaining" name="Remaining" stackId="a" fill="#151b26" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -280,11 +278,11 @@ export const AnalyticsDashboard: React.FC = () => {
       </div>
 
       {/* Graduation Calculator Widget */}
-      <div className="bg-linear-to-r from-[#161b22] via-[#1c2128] to-[#161b22] border border-[#30363d] rounded-2xl p-5 shadow-xl">
+      <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-5 shadow-xl">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Target className="w-5 h-5 text-emerald-400" />
+            <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
+              <Target className="w-5 h-5 text-violet-400" />
               Interactive Completion Calculator
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
@@ -292,7 +290,7 @@ export const AnalyticsDashboard: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-[#0d1117] border border-[#30363d] rounded-xl px-4 py-2">
+          <div className="flex items-center gap-3 bg-[#07090e] border border-[#1c2433] rounded-xl px-4 py-2">
             <span className="text-xs font-mono text-slate-300">Daily Target:</span>
             <input
               type="number"
@@ -300,30 +298,30 @@ export const AnalyticsDashboard: React.FC = () => {
               max="50"
               value={dailyTarget}
               onChange={(e) => setDailyTarget(Math.max(1, parseInt(e.target.value) || 1))}
-              className="w-16 bg-[#161b22] border border-[#30363d] focus:border-emerald-500 rounded-lg text-center text-sm font-mono font-bold text-emerald-400 py-1 outline-none"
+              className="w-16 bg-[#0e121a] border border-[#1c2433] focus:border-violet-500 rounded-lg text-center text-sm font-mono font-bold text-violet-400 py-1 outline-none"
             />
             <span className="text-xs font-mono text-slate-400">tasks/day</span>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#21262d]">
-          <div className="bg-[#0d1117]/80 rounded-xl p-3 border border-[#30363d]">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-[#1c2433]">
+          <div className="bg-[#07090e]/80 rounded-xl p-3 border border-[#1c2433]">
             <span className="text-[10px] font-mono text-slate-400 uppercase">Remaining Topics</span>
             <div className="text-xl font-bold font-mono text-slate-200 mt-1">
               {velocityStats.remainingTasks}
             </div>
           </div>
 
-          <div className="bg-[#0d1117]/80 rounded-xl p-3 border border-[#30363d]">
+          <div className="bg-[#07090e]/80 rounded-xl p-3 border border-[#1c2433]">
             <span className="text-[10px] font-mono text-slate-400 uppercase">Est. Days Needed</span>
             <div className="text-xl font-bold font-mono text-cyan-400 mt-1">
               {calculatedDaysLeft} Days
             </div>
           </div>
 
-          <div className="bg-[#0d1117]/80 rounded-xl p-3 border border-emerald-500/30">
-            <span className="text-[10px] font-mono text-emerald-400 uppercase">Target Completion Date</span>
-            <div className="text-xl font-bold font-mono text-emerald-300 mt-1">
+          <div className="bg-[#07090e]/80 rounded-xl p-3 border border-violet-500/30">
+            <span className="text-[10px] font-mono text-violet-400 uppercase">Target Completion Date</span>
+            <div className="text-xl font-bold font-mono text-violet-300 mt-1">
               {targetCompletionDate}
             </div>
           </div>
@@ -331,9 +329,9 @@ export const AnalyticsDashboard: React.FC = () => {
       </div>
 
       {/* Module Detailed Progress List */}
-      <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-5 shadow-xl space-y-4">
-        <h3 className="text-base font-bold text-white flex items-center gap-2 border-b border-[#21262d] pb-3">
-          <Sparkles className="w-5 h-5 text-emerald-400" />
+      <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-5 shadow-xl space-y-4">
+        <h3 className="text-base font-bold text-slate-100 flex items-center gap-2 border-b border-[#1c2433] pb-3">
+          <Sparkles className="w-5 h-5 text-violet-400" />
           14-Module Completion Breakdown
         </h3>
 
@@ -343,11 +341,11 @@ export const AnalyticsDashboard: React.FC = () => {
             return (
               <div
                 key={m.id}
-                className="bg-[#0d1117] border border-[#30363d] rounded-xl p-3.5 flex flex-col justify-between"
+                className="bg-[#07090e] border border-[#1c2433] rounded-xl p-3.5 flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs font-mono mb-1">
-                    <span className="text-emerald-400 font-bold">Module {m.moduleNumber}</span>
+                    <span className="text-violet-400 font-bold">Module {m.moduleNumber}</span>
                     <span className="text-slate-300 font-bold">{prog.percentage}%</span>
                   </div>
                   <h4 className="text-xs font-semibold text-slate-200 line-clamp-1 font-sans">
@@ -356,9 +354,9 @@ export const AnalyticsDashboard: React.FC = () => {
                 </div>
 
                 <div className="mt-3">
-                  <div className="w-full bg-[#161b22] rounded-full h-1.5 overflow-hidden border border-[#21262d]">
+                  <div className="w-full bg-[#0e121a] rounded-full h-1.5 overflow-hidden border border-[#1c2433]">
                     <div
-                      className="bg-emerald-500 h-1.5 rounded-full"
+                      className="bg-violet-500 h-1.5 rounded-full"
                       style={{ width: `${prog.percentage}%` }}
                     />
                   </div>

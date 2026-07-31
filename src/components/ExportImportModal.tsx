@@ -63,36 +63,36 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-      <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-5 animate-in fade-in zoom-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
+      <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-5">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#21262d] pb-3">
+        <div className="flex items-center justify-between border-b border-[#1c2433] pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="w-8 h-8 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
               <FileJson className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white font-sans">Data Backup & Restore</h3>
+              <h3 className="text-sm font-bold text-slate-100 font-sans">Data Backup & Restore</h3>
               <p className="text-[11px] font-mono text-slate-400">JSON Export and Import</p>
             </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg bg-[#0d1117] border border-[#30363d]"
+            className="p-1.5 text-slate-400 hover:text-white rounded-lg bg-[#07090e] border border-[#1c2433]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Mode Toggle Tabs */}
-        <div className="flex bg-[#0d1117] p-1 rounded-xl border border-[#30363d]">
+        <div className="flex bg-[#07090e] p-1 rounded-xl border border-[#1c2433]">
           <button
             onClick={() => setActiveMode('export')}
             className={`flex-1 py-1.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all ${
               activeMode === 'export'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                ? 'bg-violet-600/20 text-violet-300 border border-violet-500/30'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -104,7 +104,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
             onClick={() => setActiveMode('import')}
             className={`flex-1 py-1.5 text-xs font-semibold rounded-lg flex items-center justify-center gap-2 transition-all ${
               activeMode === 'import'
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                ? 'bg-violet-600/20 text-violet-300 border border-violet-500/30'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -124,24 +124,24 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
               readOnly
               rows={6}
               value={exportString}
-              className="w-full bg-[#0d1117] border border-[#30363d] text-[11px] font-mono text-slate-300 p-3 rounded-xl outline-none resize-none"
+              className="w-full bg-[#07090e] border border-[#1c2433] text-[11px] font-mono text-slate-300 p-3 rounded-xl outline-none resize-none"
             />
 
-            <div className="flex items-center justify-end gap-2 pt-1">
+            <div className="flex items-center justify-end gap-2 pt-1 font-mono">
               <button
                 onClick={handleCopy}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors flex items-center gap-1.5"
+                className="px-3.5 py-2 text-xs font-semibold text-slate-200 bg-[#151b26] hover:bg-[#1c2433] border border-[#1c2433] rounded-xl transition-colors flex items-center gap-1.5"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                {copied ? 'Copied!' : 'Copy to Clipboard'}
+                {copied ? 'Copied!' : 'Copy JSON'}
               </button>
 
               <button
                 onClick={handleDownloadFile}
-                className="px-4 py-2 text-xs font-bold text-slate-950 bg-emerald-500 hover:bg-emerald-400 rounded-xl transition-colors shadow-md shadow-emerald-500/20 flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-bold text-white bg-violet-600 hover:bg-violet-500 rounded-xl transition-colors shadow-md shadow-violet-600/30 flex items-center gap-1.5"
               >
                 <Download className="w-3.5 h-3.5" />
-                Download .json File
+                Download File
               </button>
             </div>
           </div>
@@ -155,7 +155,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
             </p>
 
             <div className="flex items-center gap-2">
-              <label className="cursor-pointer px-3 py-1.5 text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 hover:bg-emerald-500/20 rounded-xl transition-colors flex items-center gap-1.5">
+              <label className="cursor-pointer px-3 py-1.5 text-xs font-mono text-violet-300 bg-violet-500/10 border border-violet-500/20 hover:bg-violet-500/20 rounded-xl transition-colors flex items-center gap-1.5">
                 <Upload className="w-3.5 h-3.5" />
                 Upload JSON File
                 <input
@@ -172,7 +172,7 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
               value={jsonText}
               onChange={(e) => setJsonText(e.target.value)}
               placeholder="Paste JSON backup code here..."
-              className="w-full bg-[#0d1117] border border-[#30363d] focus:border-emerald-500 text-[11px] font-mono text-slate-200 p-3 rounded-xl outline-none resize-none"
+              className="w-full bg-[#07090e] border border-[#1c2433] focus:border-violet-500 text-[11px] font-mono text-slate-200 p-3 rounded-xl outline-none resize-none"
             />
 
             {importStatus && (
@@ -188,10 +188,10 @@ export const ExportImportModal: React.FC<ExportImportModalProps> = ({ onClose })
               </div>
             )}
 
-            <div className="flex justify-end pt-1">
+            <div className="flex justify-end pt-1 font-mono">
               <button
                 onClick={handleImportSubmit}
-                className="px-4 py-2 text-xs font-bold text-slate-950 bg-emerald-500 hover:bg-emerald-400 rounded-xl transition-colors shadow-md shadow-emerald-500/20 flex items-center gap-1.5"
+                className="px-4 py-2 text-xs font-bold text-white bg-violet-600 hover:bg-violet-500 rounded-xl transition-colors shadow-md shadow-violet-600/30 flex items-center gap-1.5"
               >
                 <Upload className="w-3.5 h-3.5" />
                 Restore Data

@@ -23,7 +23,7 @@ import {
   BookOpen
 } from 'lucide-react';
 import { useSyllabus } from '../context/SyllabusContext';
-import { Module, Task } from '../types';
+import { Task } from '../types';
 
 interface SyllabusTreeProps {
   searchQuery: string;
@@ -113,7 +113,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
 
   if (filteredModules.length === 0) {
     return (
-      <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-12 text-center my-6">
+      <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-12 text-center my-6">
         <Clock className="w-12 h-12 text-slate-500 mx-auto mb-3 animate-bounce" />
         <h3 className="text-base font-bold text-slate-200 mb-1">No matching syllabus topics found</h3>
         <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -132,30 +132,30 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
         return (
           <div
             key={module.id}
-            className={`bg-[#161b22] border rounded-2xl overflow-hidden transition-all duration-200 ${
+            className={`bg-[#0e121a] border rounded-2xl overflow-hidden transition-all duration-200 ${
               progress.percentage === 100
                 ? 'border-emerald-500/40 shadow-lg shadow-emerald-500/5'
-                : 'border-[#30363d] hover:border-slate-600'
+                : 'border-[#1c2433] hover:border-violet-500/40'
             }`}
           >
             {/* Module Accordion Header */}
             <div
               onClick={() => toggleModuleCollapse(module.id)}
-              className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer select-none bg-gradient-to-r from-[#161b22] via-[#1c2128] to-[#161b22] hover:bg-[#1f242c] transition-colors"
+              className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer select-none bg-gradient-to-r from-[#0e121a] via-[#151b26] to-[#0e121a] hover:bg-[#151b26] transition-colors"
             >
               
               {/* Left: Module Number, Icon, Title */}
               <div className="flex items-start sm:items-center gap-3.5">
-                <div className="w-10 h-10 rounded-xl bg-[#0d1117] border border-[#30363d] flex items-center justify-center text-emerald-400 shrink-0 shadow-inner">
+                <div className="w-10 h-10 rounded-xl bg-[#07090e] border border-[#1c2433] flex items-center justify-center text-violet-400 shrink-0 shadow-inner">
                   {renderModuleIcon(module.iconName)}
                 </div>
 
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
+                    <span className="text-[11px] font-mono font-bold text-violet-300 uppercase tracking-wider bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20">
                       Module {module.moduleNumber}
                     </span>
-                    <span className="text-xs font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded-md border border-slate-700">
+                    <span className="text-xs font-semibold text-slate-400 bg-[#151b26] px-2 py-0.5 rounded-md border border-[#1c2433]">
                       {module.badge}
                     </span>
                     <span className="text-[11px] text-slate-400 font-mono">
@@ -163,7 +163,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-white mt-1 tracking-tight">
+                  <h3 className="text-base font-bold text-slate-100 mt-1 tracking-tight">
                     {module.title}
                   </h3>
                   <p className="text-xs text-slate-400 line-clamp-1 mt-0.5">
@@ -173,15 +173,15 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
               </div>
 
               {/* Right: Module Progress Bar & Collapse Chevron */}
-              <div className="flex items-center gap-4 justify-between md:justify-end border-t md:border-t-0 pt-3 md:pt-0 border-[#21262d]">
+              <div className="flex items-center gap-4 justify-between md:justify-end border-t md:border-t-0 pt-3 md:pt-0 border-[#1c2433]">
                 <div className="min-w-[140px] text-right">
                   <div className="flex justify-between items-center text-xs mb-1 font-mono">
                     <span className="text-slate-400 text-[11px]">Completion</span>
-                    <span className="text-emerald-400 font-bold">{progress.percentage}%</span>
+                    <span className="text-violet-400 font-bold">{progress.percentage}%</span>
                   </div>
-                  <div className="w-full bg-[#0d1117] rounded-full h-1.5 overflow-hidden border border-[#30363d]">
+                  <div className="w-full bg-[#07090e] rounded-full h-1.5 overflow-hidden border border-[#1c2433]">
                     <div
-                      className="bg-emerald-500 h-1.5 rounded-full transition-all duration-300"
+                      className="bg-gradient-to-r from-violet-500 to-indigo-500 h-1.5 rounded-full transition-all duration-300"
                       style={{ width: `${progress.percentage}%` }}
                     />
                   </div>
@@ -191,7 +191,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                 </div>
 
                 <button
-                  className="p-1.5 text-slate-400 hover:text-white rounded-lg bg-[#0d1117] border border-[#30363d]"
+                  className="p-1.5 text-slate-400 hover:text-white rounded-lg bg-[#07090e] border border-[#1c2433]"
                   aria-label="Toggle module"
                 >
                   {isCollapsed ? <ChevronRight className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
@@ -202,14 +202,14 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
 
             {/* Module Accordion Body */}
             {!isCollapsed && (
-              <div className="p-4 sm:p-5 border-t border-[#21262d] bg-[#0d1117]/50 space-y-6">
+              <div className="p-4 sm:p-5 border-t border-[#1c2433] bg-[#07090e]/60 space-y-6">
                 {module.sections.map((section) => (
                   <div key={section.id} className="space-y-3">
                     
                     {/* Section Header */}
-                    <div className="flex items-center justify-between border-b border-[#21262d] pb-2">
+                    <div className="flex items-center justify-between border-b border-[#1c2433] pb-2">
                       <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
                         {section.title}
                       </h4>
                     </div>
@@ -239,7 +239,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                                     className={`group flex items-start justify-between gap-3 p-3 rounded-xl border transition-all ${
                                       isCompleted
                                         ? 'bg-emerald-950/20 border-emerald-500/20 text-slate-300'
-                                        : 'bg-[#161b22] border-[#21262d] hover:border-[#30363d] text-slate-200'
+                                        : 'bg-[#0e121a] border-[#1c2433] hover:border-violet-500/30 text-slate-200'
                                     }`}
                                   >
                                     
@@ -257,7 +257,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                                         className={`mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition-all ${
                                           isCompleted
                                             ? 'bg-emerald-500 border-emerald-400 text-slate-950 shadow-sm shadow-emerald-500/30'
-                                            : 'bg-[#0d1117] border-slate-600 group-hover:border-slate-400 text-transparent'
+                                            : 'bg-[#07090e] border-slate-600 group-hover:border-violet-400 text-transparent'
                                         }`}
                                       >
                                         <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -277,7 +277,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                                             className={`text-xs sm:text-sm leading-relaxed cursor-pointer font-sans select-none ${
                                               isCompleted
                                                 ? 'line-through text-slate-400 font-normal'
-                                                : 'font-medium text-slate-100 hover:text-emerald-300'
+                                                : 'font-medium text-slate-100 hover:text-violet-300'
                                             }`}
                                           >
                                             {task.title}
@@ -287,7 +287,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                                           {task.tags?.map((tag) => (
                                             <span
                                               key={tag}
-                                              className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-800 text-slate-400 border border-slate-700/60"
+                                              className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-[#151b26] text-slate-400 border border-[#1c2433]"
                                             >
                                               #{tag}
                                             </span>
@@ -298,9 +298,9 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                                         {noteContent && (
                                           <div 
                                             onClick={() => onOpenNoteModal(task.id, task.title)}
-                                            className="mt-1.5 text-[11px] text-indigo-300/90 bg-indigo-950/40 border border-indigo-500/30 rounded-lg p-2 font-mono flex items-center gap-2 cursor-pointer hover:border-indigo-400/50 transition-colors"
+                                            className="mt-1.5 text-[11px] text-violet-300 bg-violet-950/30 border border-violet-500/20 rounded-lg p-2 font-mono flex items-center gap-2 cursor-pointer hover:border-violet-400/50 transition-colors"
                                           >
-                                            <FileText className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                                            <FileText className="w-3.5 h-3.5 text-violet-400 shrink-0" />
                                             <span className="line-clamp-1 flex-1">{noteContent}</span>
                                           </div>
                                         )}
@@ -315,7 +315,7 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                                         className={`p-1.5 rounded-lg border transition-all ${
                                           isBookmarked
                                             ? 'bg-yellow-500/10 border-yellow-500/30 text-yellow-400'
-                                            : 'bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                                            : 'bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-[#151b26]'
                                         }`}
                                       >
                                         <Star className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-yellow-400' : ''}`} />
@@ -326,8 +326,8 @@ export const SyllabusTree: React.FC<SyllabusTreeProps> = ({
                                         title={noteContent ? 'Edit Study Notes' : 'Add Study Notes'}
                                         className={`p-1.5 rounded-lg border transition-all ${
                                           noteContent
-                                            ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300'
-                                            : 'bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+                                            ? 'bg-violet-500/10 border-violet-500/30 text-violet-300'
+                                            : 'bg-transparent border-transparent text-slate-400 hover:text-slate-200 hover:bg-[#151b26]'
                                         }`}
                                       >
                                         <FileText className="w-3.5 h-3.5" />

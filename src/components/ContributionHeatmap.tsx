@@ -47,27 +47,27 @@ export const ContributionHeatmap: React.FC<ContributionHeatmapProps> = ({ onSele
   const getTileColorClass = (level: number) => {
     switch (level) {
       case 1:
-        return 'bg-[#0e4429] border-[#165a36] hover:border-emerald-400';
+        return 'bg-violet-950/60 border-violet-800/50 hover:border-violet-400';
       case 2:
-        return 'bg-[#006d32] border-[#26a641] hover:border-emerald-300';
+        return 'bg-violet-800/80 border-violet-600 hover:border-violet-300';
       case 3:
-        return 'bg-[#26a641] border-[#39d353] hover:border-white shadow-sm shadow-emerald-500/20';
+        return 'bg-violet-600 border-violet-400 hover:border-white shadow-sm shadow-violet-500/30';
       case 4:
-        return 'bg-[#39d353] border-emerald-200 hover:border-white shadow-md shadow-emerald-400/40 animate-pulse';
+        return 'bg-violet-400 border-violet-200 hover:border-white shadow-md shadow-violet-400/50 animate-pulse';
       default:
-        return 'bg-[#161b22] border-[#21262d] hover:border-slate-500';
+        return 'bg-[#07090e] border-[#1c2433] hover:border-slate-500';
     }
   };
 
   return (
-    <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-5 shadow-xl">
+    <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-5 shadow-xl">
       
       {/* Top Header & Streak Metrics */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-[#21262d]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-[#1c2433]">
         <div>
           <div className="flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-emerald-400" />
-            <h2 className="text-base font-bold text-white tracking-tight">
+            <Calendar className="w-5 h-5 text-violet-400" />
+            <h2 className="text-base font-bold text-slate-100 tracking-tight font-sans">
               365-Day Study Activity Heatmap
             </h2>
           </div>
@@ -78,27 +78,27 @@ export const ContributionHeatmap: React.FC<ContributionHeatmapProps> = ({ onSele
 
         {/* Quick Streak Stats Pills */}
         <div className="flex items-center gap-3 flex-wrap">
-          <div className="bg-[#0d1117] border border-[#30363d] rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <div className="bg-[#07090e] border border-[#1c2433] rounded-xl px-3 py-1.5 flex items-center gap-2">
             <Flame className="w-4 h-4 text-amber-400 fill-amber-400/20" />
-            <div className="text-xs">
-              <span className="text-slate-400">Current Streak: </span>
-              <span className="font-mono font-bold text-amber-400">{streakStats.currentStreak}d</span>
+            <div className="text-xs font-mono">
+              <span className="text-slate-400">Current: </span>
+              <span className="font-bold text-amber-400">{streakStats.currentStreak}d</span>
             </div>
           </div>
 
-          <div className="bg-[#0d1117] border border-[#30363d] rounded-xl px-3 py-1.5 flex items-center gap-2">
-            <Award className="w-4 h-4 text-emerald-400" />
-            <div className="text-xs">
-              <span className="text-slate-400">Longest Streak: </span>
-              <span className="font-mono font-bold text-emerald-400">{streakStats.longestStreak}d</span>
+          <div className="bg-[#07090e] border border-[#1c2433] rounded-xl px-3 py-1.5 flex items-center gap-2">
+            <Award className="w-4 h-4 text-violet-400" />
+            <div className="text-xs font-mono">
+              <span className="text-slate-400">Longest: </span>
+              <span className="font-bold text-violet-400">{streakStats.longestStreak}d</span>
             </div>
           </div>
 
-          <div className="bg-[#0d1117] border border-[#30363d] rounded-xl px-3 py-1.5 flex items-center gap-2">
+          <div className="bg-[#07090e] border border-[#1c2433] rounded-xl px-3 py-1.5 flex items-center gap-2">
             <CheckCircle className="w-4 h-4 text-cyan-400" />
-            <div className="text-xs">
+            <div className="text-xs font-mono">
               <span className="text-slate-400">Active Days: </span>
-              <span className="font-mono font-bold text-cyan-400">{streakStats.totalActiveDays}d</span>
+              <span className="font-bold text-cyan-400">{streakStats.totalActiveDays}d</span>
             </div>
           </div>
         </div>
@@ -163,13 +163,13 @@ export const ContributionHeatmap: React.FC<ContributionHeatmapProps> = ({ onSele
       </div>
 
       {/* Heatmap Footer & Legend */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-4 pt-3 border-t border-[#21262d] text-xs text-slate-400">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 mt-4 pt-3 border-t border-[#1c2433] text-xs text-slate-400">
         <div className="font-mono text-[11px] flex items-center gap-2">
           <span>{completedTasksCount} of {totalTasksCount} tasks completed</span>
           <span className="text-slate-400">•</span>
           <button 
             onClick={() => onSelectDate(new Date().toISOString().split('T')[0])}
-            className="text-emerald-400 hover:underline flex items-center gap-1"
+            className="text-violet-400 hover:underline flex items-center gap-1"
           >
             <Plus className="w-3 h-3" />
             Log Today's Progress
@@ -180,11 +180,11 @@ export const ContributionHeatmap: React.FC<ContributionHeatmapProps> = ({ onSele
         <div className="flex items-center gap-2 text-[11px] font-mono select-none">
           <span>Less</span>
           <div className="flex gap-1">
-            <div className="w-3 h-3 rounded-[3px] bg-[#161b22] border border-[#21262d]" />
-            <div className="w-3 h-3 rounded-[3px] bg-[#0e4429] border border-[#165a36]" />
-            <div className="w-3 h-3 rounded-[3px] bg-[#006d32] border border-[#26a641]" />
-            <div className="w-3 h-3 rounded-[3px] bg-[#26a641] border border-[#39d353]" />
-            <div className="w-3 h-3 rounded-[3px] bg-[#39d353] border border-emerald-200" />
+            <div className="w-3 h-3 rounded-[3px] bg-[#07090e] border border-[#1c2433]" />
+            <div className="w-3 h-3 rounded-[3px] bg-violet-950/60 border border-violet-800/50" />
+            <div className="w-3 h-3 rounded-[3px] bg-violet-800/80 border border-violet-600" />
+            <div className="w-3 h-3 rounded-[3px] bg-violet-600 border border-violet-400" />
+            <div className="w-3 h-3 rounded-[3px] bg-violet-400 border border-violet-200" />
           </div>
           <span>More</span>
         </div>

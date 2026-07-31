@@ -1,28 +1,65 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --bg-base: #07090e;
+    --bg-surface: #0e121a;
+    --bg-elevated: #151b26;
+    --bg-overlay: #1c2433;
+    
+    --border-subtle: #1c2433;
+    --border-mid: #2a364d;
+    --border-strong: #3b4c6b;
+    
+    --text-primary: #f0f4f9;
+    --text-secondary: #8a99ad;
+    --text-muted: #526075;
+    
+    --accent-violet: #8b5cf6;
+    --accent-violet-light: #a78bfa;
+    --accent-violet-glow: rgba(139, 92, 246, 0.15);
+    
+    --accent-cyan: #06b6d4;
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #f43f5e;
+  }
+
   body {
-    background-color: #0d1117;
-    color: #f0f6fc;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   }
 }
 
 /* Custom dark scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d1117;
+  background: var(--bg-base);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #21262d;
+  background: var(--border-subtle);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #30363d;
+  background: var(--border-mid);
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(14, 18, 26, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-modal {
+  background: rgba(14, 18, 26, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-mid);
 }

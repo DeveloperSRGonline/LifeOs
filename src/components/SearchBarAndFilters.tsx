@@ -33,7 +33,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
   const { modules, expandAllModules, collapseAllModules } = useSyllabus();
 
   return (
-    <div className="bg-[#161b22] border border-[#30363d] rounded-2xl p-4 shadow-xl flex flex-col gap-4">
+    <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-4 shadow-xl flex flex-col gap-4">
       
       {/* Search Bar & Module Select */}
       <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -46,7 +46,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search topics, micro-tasks, concepts, or tags (e.g., 'Docker', 'JWT', 'Binary Search')..."
-            className="w-full bg-[#0d1117] border border-[#30363d] focus:border-emerald-500/80 text-sm text-slate-100 placeholder-slate-500 rounded-xl pl-10 pr-10 py-2.5 transition-all outline-none font-sans"
+            className="w-full bg-[#07090e] border border-[#1c2433] focus:border-violet-500 text-sm text-slate-100 placeholder-slate-500 rounded-xl pl-10 pr-10 py-2.5 transition-all outline-none font-sans"
           />
           {searchQuery && (
             <button
@@ -63,7 +63,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
           <select
             value={selectedModuleId}
             onChange={(e) => setSelectedModuleId(e.target.value)}
-            className="w-full bg-[#0d1117] border border-[#30363d] focus:border-emerald-500 text-xs text-slate-200 rounded-xl px-3.5 py-2.5 outline-none appearance-none cursor-pointer pr-8 font-medium"
+            className="w-full bg-[#07090e] border border-[#1c2433] focus:border-violet-500 text-xs text-slate-200 rounded-xl px-3.5 py-2.5 outline-none appearance-none cursor-pointer pr-8 font-medium"
           >
             <option value="all">📚 All 14 Modules</option>
             {modules.map((m) => (
@@ -78,7 +78,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
       </div>
 
       {/* Filter Tabs & Accordion Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1 border-t border-[#21262d]">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1 border-t border-[#1c2433]">
         
         {/* Status Filter Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
@@ -87,8 +87,8 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
             onClick={() => setFilterStatus('all')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
               filterStatus === 'all'
-                ? 'bg-slate-700 text-white font-semibold shadow-sm'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-[#0d1117]'
+                ? 'bg-violet-600/20 text-violet-300 border border-violet-500/30 font-semibold'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-[#151b26]'
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -100,7 +100,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
               filterStatus === 'incomplete'
                 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-[#0d1117]'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-[#151b26]'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
               filterStatus === 'completed'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-[#0d1117]'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-[#151b26]'
             }`}
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -124,7 +124,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
               filterStatus === 'bookmarked'
                 ? 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 font-semibold'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-[#0d1117]'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-[#151b26]'
             }`}
           >
             <Star className="w-3.5 h-3.5 fill-yellow-400/20" />
@@ -135,8 +135,8 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
             onClick={() => setFilterStatus('hasNotes')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 whitespace-nowrap ${
               filterStatus === 'hasNotes'
-                ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-[#0d1117]'
+                ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-[#151b26]'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -149,7 +149,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
         <div className="flex items-center gap-2 self-end sm:self-auto">
           <button
             onClick={expandAllModules}
-            className="px-2.5 py-1 text-[11px] font-mono font-medium text-slate-400 hover:text-slate-200 hover:bg-[#0d1117] rounded-lg border border-[#30363d] flex items-center gap-1 transition-colors"
+            className="px-2.5 py-1 text-[11px] font-mono font-medium text-slate-400 hover:text-slate-200 hover:bg-[#151b26] rounded-lg border border-[#1c2433] flex items-center gap-1 transition-colors"
           >
             <ChevronDown className="w-3 h-3" />
             Expand All
@@ -157,7 +157,7 @@ export const SearchBarAndFilters: React.FC<SearchBarAndFiltersProps> = ({
 
           <button
             onClick={collapseAllModules}
-            className="px-2.5 py-1 text-[11px] font-mono font-medium text-slate-400 hover:text-slate-200 hover:bg-[#0d1117] rounded-lg border border-[#30363d] flex items-center gap-1 transition-colors"
+            className="px-2.5 py-1 text-[11px] font-mono font-medium text-slate-400 hover:text-slate-200 hover:bg-[#151b26] rounded-lg border border-[#1c2433] flex items-center gap-1 transition-colors"
           >
             <ChevronUp className="w-3 h-3" />
             Collapse All
