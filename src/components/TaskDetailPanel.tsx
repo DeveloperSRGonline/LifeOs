@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Calendar, Tag, AlertCircle, CheckCircle2, Circle, Trash2, FileText } from 'lucide-react';
+import { X, Calendar, Tag, AlertCircle, CheckCircle2, Circle, Trash2, FileText, Brain, Sparkles } from 'lucide-react';
 import { useTasks } from '../context/TasksContext';
 import { LifeTask, TaskPriority, TaskStatus } from '../types';
 
@@ -161,6 +161,24 @@ export const TaskDetailPanel: React.FC<TaskDetailPanelProps> = ({ task, onClose 
             className="w-full bg-[#151b26] border border-[#1c2433] rounded-xl p-3 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-violet-500/40 font-mono resize-none"
           />
         </div>
+
+        {/* Mindset Reflection display */}
+        {task.mindset && (
+          <div className="bg-[#07090e] border border-violet-500/30 p-3 rounded-xl space-y-2">
+            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-violet-300">
+              <Brain className="w-4 h-4 text-violet-400" />
+              Mindset & Thought Process
+            </div>
+            <div className="text-[11px] font-mono text-slate-300 capitalize">
+              <span className="text-slate-500">Mindset:</span> {task.mindset}
+            </div>
+            {task.mindsetText && (
+              <div className="text-xs font-mono text-slate-200 bg-[#151b26] p-2.5 rounded-lg border border-[#1c2433] leading-relaxed italic">
+                "{task.mindsetText}"
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Metadata Footer */}
         <div className="pt-4 border-t border-[#1c2433] text-[10px] font-mono text-slate-500 space-y-1">

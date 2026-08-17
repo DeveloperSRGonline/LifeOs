@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Calendar, CheckCircle2, Circle, Clock, Flame, Plus, AlertCircle, ArrowRight, Play, Tag } from 'lucide-react';
+import { Calendar, CheckCircle2, Circle, Clock, Flame, Plus, AlertCircle, ArrowRight, Play, Tag, Hourglass, Pin } from 'lucide-react';
 import { useTasks } from '../context/TasksContext';
 import { useHabits } from '../context/HabitsContext';
 import { useClock } from '../context/ClockContext';
+import { useCountdown } from '../context/CountdownContext';
 import { NavFeature } from '../components/Sidebar';
 import { LifeTask, TaskPriority } from '../types';
 import { TaskQuickInput } from './TaskQuickInput';
+import { TaskCompletionModal } from './TaskCompletionModal';
+import { calculateTimeRemaining } from './CountdownsView';
 
 interface TodayViewProps {
   onNavigate: (feature: NavFeature) => void;
@@ -16,8 +19,10 @@ export const TodayView: React.FC<TodayViewProps> = ({ onNavigate, onOpenTaskDeta
   const { tasks, completeTask, addTask } = useTasks();
   const { habits, logHabit, getHabitLog } = useHabits();
   const { sessions, setTimerTarget } = useClock();
+  const { countdowns } = useCountdown();
 
   const [quickTitle, setQuickTitle] = useState('');
+  const [taskToComplete, setTaskToComplete] = useState<LifeTask | null>(null);
 
   const todayStr = new Date().toISOString().split('T')[0];
 
@@ -187,7 +192,7 @@ export const TodayView: React.FC<TodayViewProps> = ({ onNavigate, onOpenTaskDeta
                     className="flex items-center justify-between p-3 rounded-xl bg-[#151b26]/50 border border-[#1c2433] hover:border-rose-500/40 transition-all group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <button onClick={() => completeTask(task.id)} className="text-slate-500 hover:text-emerald-400 shrink-0">
+                      <button onClick={() => setTaskToComplete(task)} className="text-slate-500 hover:text-emerald-400 shrink-0">
                         <Circle className="w-4 h-4" />
                       </button>
                       <span
@@ -251,7 +256,16 @@ export const TodayView: React.FC<TodayViewProps> = ({ onNavigate, onOpenTaskDeta
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
-                        <button onClick={() => completeTask(task.id)} className="transition-colors shrink-0">
+                        <button
+                          onClick={() => {
+                            if (isDone) {
+                              completeTask(task.id);
+                            } else {
+                              setTaskToComplete(task);
+                            }
+                          }}
+                          className="transition-colors shrink-0"
+                        >
                           {isDone ? (
                             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                           ) : (
@@ -308,8 +322,75 @@ export const TodayView: React.FC<TodayViewProps> = ({ onNavigate, onOpenTaskDeta
 
         </div>
 
-        {/* Right Sidebar: Habits Widget */}
+        {/* Right Sidebar: Habits & Countdowns Widget */}
         <div className="space-y-6">
+          
+          {/* Pinned Countdowns Widget */}
+          <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-5 shadow-xl space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-slate-100 flex items-center gap-2">
+                <Hourglass className="w-4 h-4 text-violet-400" />
+                Key Countdowns
+              </h2>
+              <button
+                onClick={() => onNavigate('countdowns')}
+                className="text-xs text-violet-400 hover:text-violet-300 flex items-center gap-1 font-mono"
+              >
+                <span>View All</span>
+                <ArrowRight className="w-3 h-3" />
+              </button>
+            </div>
+
+            {countdowns.filter(c => c.isPinned || !calculateTimeRemaining(c.targetDate).isPast).slice(0, 3).length === 0 ? (
+              <div className="text-center py-4 text-slate-500 text-xs font-mono">
+                No active countdowns.
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {countdowns
+                  .filter(c => c.isPinned || !calculateTimeRemaining(c.targetDate).isPast)
+                  .sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0) || new Date(a.targetDate).getTime() - new Date(b.targetDate).getTime())
+                  .slice(0, 3)
+                  .map(cd => {
+                    const time = calculateTimeRemaining(cd.targetDate, cd.startDate);
+                    return (
+                      <div
+                        key={cd.id}
+                        onClick={() => onNavigate('countdowns')}
+                        className="p-3 rounded-xl bg-[#151b26] border border-[#1c2433] hover:border-violet-500/30 transition-all cursor-pointer space-y-2 group"
+                      >
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <span className="text-base">{cd.emoji || '⏰'}</span>
+                            <span className="text-xs font-bold text-slate-200 truncate group-hover:text-violet-300">
+                              {cd.title}
+                            </span>
+                          </div>
+                          {cd.isPinned && (
+                            <Pin className="w-3 h-3 text-amber-400 fill-current shrink-0" />
+                          )}
+                        </div>
+
+                        <div className="flex items-center justify-between text-[11px] font-mono">
+                          <span className="text-slate-400">
+                            {new Date(cd.targetDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                          </span>
+                          {!time.isPast ? (
+                            <span className="text-violet-400 font-bold">
+                              {time.days}d {time.hours}h {time.minutes}m left
+                            </span>
+                          ) : (
+                            <span className="text-amber-400 font-semibold">Passed</span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            )}
+          </div>
+
+          {/* Today's Habits */}
           <div className="bg-[#0e121a] border border-[#1c2433] rounded-2xl p-5 shadow-xl space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-slate-100 flex items-center gap-2">
@@ -365,6 +446,14 @@ export const TodayView: React.FC<TodayViewProps> = ({ onNavigate, onOpenTaskDeta
         </div>
 
       </div>
+      {/* Task Completion Mindset Modal */}
+      <TaskCompletionModal
+        task={taskToComplete}
+        onClose={() => setTaskToComplete(null)}
+        onConfirmComplete={(taskId, mindset, mindsetText) => {
+          completeTask(taskId, mindset, mindsetText);
+        }}
+      />
     </div>
   );
 };

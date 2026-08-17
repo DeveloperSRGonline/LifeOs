@@ -17,7 +17,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
-  Search
+  Search,
+  FolderKanban,
+  Hourglass
 } from 'lucide-react';
 import { useSyllabus } from '../context/SyllabusContext';
 import { AppVisibilityConfig } from './SettingsView';
@@ -27,8 +29,10 @@ export type NavFeature =
   | 'inbox' 
   | 'next7' 
   | 'tasks' 
+  | 'projects'
   | 'habits' 
   | 'clock' 
+  | 'countdowns'
   | 'syllabus' 
   | 'bookmarks' 
   | 'notes' 
@@ -65,6 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       return saved ? JSON.parse(saved) : {
         showHabits: true,
         showClock: true,
+        showCountdowns: true,
         showRoadmap: true,
         showBookmarks: true,
         showNotes: true,
@@ -76,6 +81,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       return {
         showHabits: true,
         showClock: true,
+        showCountdowns: true,
         showRoadmap: true,
         showBookmarks: true,
         showNotes: true,
@@ -126,11 +132,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'tasks', label: 'Task Boards', icon: Kanban, visible: true },
         { id: 'habits', label: 'Habit Tracker', icon: Flame, badge: streakStats.currentStreak > 0 ? `${streakStats.currentStreak}d` : null, visible: visibility.showHabits },
         { id: 'clock', label: 'Clock Hub', icon: Clock, visible: visibility.showClock },
+        { id: 'countdowns', label: 'Countdowns', icon: Hourglass, visible: visibility.showCountdowns },
       ]
     },
     {
       title: 'LEARNING & NOTES',
       items: [
+        { id: 'projects', label: 'Projects & Lectures', icon: FolderKanban, visible: true },
         { id: 'syllabus', label: 'Roadmap', icon: BookOpen, visible: visibility.showRoadmap },
         { id: 'bookmarks', label: 'Bookmarks', icon: Star, badge: bookmarksCount > 0 ? bookmarksCount : null, visible: visibility.showBookmarks },
         { id: 'notes', label: 'Study Notes', icon: FileText, badge: notesCount > 0 ? notesCount : null, visible: visibility.showNotes },

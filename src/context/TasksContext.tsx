@@ -8,7 +8,7 @@ interface TasksContextType {
   addTask: (task: Partial<LifeTask>) => LifeTask;
   updateTask: (id: string, updates: Partial<LifeTask>) => void;
   deleteTask: (id: string) => void;
-  completeTask: (id: string) => void;
+  completeTask: (id: string, mindset?: string, mindsetText?: string) => void;
   addList: (name: string) => void;
   addTag: (name: string, color: string) => void;
 }
@@ -113,7 +113,7 @@ export const TasksProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setTasks(prev => prev.filter(t => t.id !== id));
   };
 
-  const completeTask = (id: string) => {
+  const completeTask = (id: string, mindset?: string, mindsetText?: string) => {
     setTasks(prev =>
       prev.map(t => {
         if (t.id === id) {
@@ -121,6 +121,8 @@ export const TasksProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return {
             ...t,
             status: isDone ? 'todo' : 'done',
+            mindset: isDone ? undefined : (mindset || t.mindset),
+            mindsetText: isDone ? undefined : (mindsetText !== undefined ? mindsetText : t.mindsetText),
             completedAt: isDone ? null : new Date().toISOString(),
             updatedAt: new Date().toISOString(),
           };

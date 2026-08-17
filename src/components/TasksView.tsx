@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Plus, Kanban, ListFilter, CheckCircle2, Circle, Clock, Tag } from 'lucide-react';
+import { Plus, Kanban, ListFilter, CheckCircle2, Circle, Clock, Tag, Brain, Sparkles } from 'lucide-react';
 import { useTasks } from '../context/TasksContext';
 import { LifeTask, TaskPriority } from '../types';
 import { TaskQuickInput } from './TaskQuickInput';
+import { TaskCompletionModal } from './TaskCompletionModal';
 
 interface TasksViewProps {
   onOpenTaskDetail: (task: LifeTask) => void;
@@ -14,6 +15,7 @@ export const TasksView: React.FC<TasksViewProps> = ({ onOpenTaskDetail, filterVi
   const [selectedListId, setSelectedListId] = useState<string | 'all' | 'inbox'>('all');
   const [newListName, setNewListName] = useState('');
   const [showAddList, setShowAddList] = useState(false);
+  const [taskToComplete, setTaskToComplete] = useState<LifeTask | null>(null);
 
   const todayStr = new Date().toISOString().split('T')[0];
   const next7Str = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
@@ -170,14 +172,19 @@ export const TasksView: React.FC<TasksViewProps> = ({ onOpenTaskDetail, filterVi
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              completeTask(task.id);
+                              if (isDone) {
+                                completeTask(task.id);
+                              } else {
+                                setTaskToComplete(task);
+                              }
                             }}
-                            className="shrink-0 text-slate-500 hover:text-emerald-400"
+                            className="shrink-0 text-slate-500 hover:text-emerald-400 transition-colors"
+                            title={isDone ? "Mark as Incomplete" : "Complete Task with Mindset Reflection"}
                           >
                             {isDone ? (
                               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                             ) : (
-                              <Circle className="w-4 h-4" />
+                              <Circle className="w-4 h-4 hover:scale-110 transition-transform" />
                             )}
                           </button>
                           <span className={`text-xs font-semibold truncate ${isDone ? 'line-through text-slate-500' : 'text-slate-200'}`}>
@@ -194,6 +201,15 @@ export const TasksView: React.FC<TasksViewProps> = ({ onOpenTaskDetail, filterVi
                         </span>
                       </div>
 
+                      {/* Mindset snippet or description preview */}
+                      {task.mindset && isDone && (
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono bg-[#0e121a] p-1.5 rounded-lg border border-[#1c2433] text-slate-400">
+                          <Brain className="w-3 h-3 text-violet-400 shrink-0" />
+                          <span className="capitalize font-semibold text-violet-300">{task.mindset}:</span>
+                          <span className="truncate italic">{task.mindsetText || 'Reflection saved'}</span>
+                        </div>
+                      )}
+
                       {task.dueDate && (
                         <div className="flex items-center gap-1 text-[10px] font-mono text-slate-500">
                           <Clock className="w-3 h-3" />
@@ -208,6 +224,15 @@ export const TasksView: React.FC<TasksViewProps> = ({ onOpenTaskDetail, filterVi
           );
         })}
       </div>
+
+      {/* Task Completion Mindset Modal */}
+      <TaskCompletionModal
+        task={taskToComplete}
+        onClose={() => setTaskToComplete(null)}
+        onConfirmComplete={(taskId, mindset, mindsetText) => {
+          completeTask(taskId, mindset, mindsetText);
+        }}
+      />
     </div>
   );
 };

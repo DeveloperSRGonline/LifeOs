@@ -28,6 +28,7 @@ import { useClock } from '../context/ClockContext';
 export interface AppVisibilityConfig {
   showHabits: boolean;
   showClock: boolean;
+  showCountdowns: boolean;
   showRoadmap: boolean;
   showBookmarks: boolean;
   showNotes: boolean;
@@ -77,6 +78,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenExportImport }
       return saved ? JSON.parse(saved) : {
         showHabits: true,
         showClock: true,
+        showCountdowns: true,
         showRoadmap: true,
         showBookmarks: true,
         showNotes: true,
@@ -88,6 +90,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenExportImport }
       return {
         showHabits: true,
         showClock: true,
+        showCountdowns: true,
         showRoadmap: true,
         showBookmarks: true,
         showNotes: true,
@@ -335,6 +338,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onOpenExportImport }
                 {[
                   { key: 'showHabits', label: 'Habit Tracker Module', desc: 'Daily habit streaks, targets & grid tracking', icon: Flame, color: 'text-amber-400' },
                   { key: 'showClock', label: 'Clock Hub & Pomodoro', desc: 'Stopwatch, Focus timers & Pomodoro sessions', icon: Clock, color: 'text-indigo-400' },
+                  { key: 'showCountdowns', label: 'Countdowns & Target Events', desc: 'Real-time countdown tickers for exams, launches & deadlines', icon: Clock, color: 'text-violet-400' },
                   { key: 'showRoadmap', label: 'Engineering Syllabus & Roadmap', desc: 'Detailed skill tree and topic progress tracking', icon: BookOpen, color: 'text-violet-400' },
                   { key: 'showBookmarks', label: 'Bookmarked Tasks & Topics', desc: 'Quick access tab for starred roadmap items', icon: BookOpen, color: 'text-yellow-400' },
                   { key: 'showNotes', label: 'Study & Concept Notes', desc: 'Centralized view for all rich study notes', icon: BookOpen, color: 'text-cyan-400' },

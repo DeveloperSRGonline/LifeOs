@@ -312,14 +312,21 @@ export const SyllabusProvider: React.FC<{ children: ReactNode }> = ({ children }
   };
 
   const exportDataJSON = () => {
+    let countdownsData: any[] = [];
+    try {
+      const savedCd = localStorage.getItem('lifeos_countdowns_v1');
+      if (savedCd) countdownsData = JSON.parse(savedCd);
+    } catch {}
+
     const exportObj = {
-      version: '1.0',
+      version: '1.1',
       exportedAt: new Date().toISOString(),
       completedTaskIds: Array.from(completedTaskIds),
       bookmarkedTaskIds: Array.from(bookmarkedTaskIds),
       taskNotes,
       logs,
       userPrefs,
+      countdowns: countdownsData,
     };
     return JSON.stringify(exportObj, null, 2);
   };
@@ -341,6 +348,9 @@ export const SyllabusProvider: React.FC<{ children: ReactNode }> = ({ children }
       }
       if (parsed.userPrefs && typeof parsed.userPrefs === 'object') {
         setUserPrefs(parsed.userPrefs);
+      }
+      if (Array.isArray(parsed.countdowns)) {
+        localStorage.setItem('lifeos_countdowns_v1', JSON.stringify(parsed.countdowns));
       }
       return true;
     } catch (e) {

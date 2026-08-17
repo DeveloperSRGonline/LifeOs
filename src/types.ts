@@ -76,6 +76,8 @@ export interface LifeTask {
   recurrenceRule?: string | null;
   attachments?: { url: string; name: string; type: string }[];
   order?: number;
+  mindset?: string;
+  mindsetText?: string;
   completedAt?: string | null;
   createdAt: string;
   updatedAt: string;
@@ -165,4 +167,41 @@ export interface LifeNote {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface LectureNote {
+  id: string;
+  projectId: string;
+  title: string;
+  topic: string;
+  content: string; // text content with heading, bullet points, code snippets
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LifeProject {
+  id: string;
+  title: string;
+  description?: string;
+  lectures: LectureNote[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type CountdownCategory = 'deadline' | 'exam' | 'launch' | 'goal' | 'event' | 'personal' | 'milestone';
+
+export interface LifeCountdown {
+  id: string;
+  title: string;
+  description?: string;
+  targetDate: string; // ISO format or YYYY-MM-DDTHH:mm
+  startDate?: string; // For progress calculation
+  category: CountdownCategory;
+  color?: string; // Hex or tailwind preset
+  emoji?: string;
+  isPinned?: boolean;
+  isCompleted?: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
 

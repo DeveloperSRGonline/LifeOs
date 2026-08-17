@@ -3,6 +3,7 @@ import { SyllabusProvider } from './context/SyllabusContext';
 import { TasksProvider } from './context/TasksContext';
 import { HabitsProvider } from './context/HabitsContext';
 import { ClockProvider } from './context/ClockContext';
+import { CountdownProvider } from './context/CountdownContext';
 
 import { Header } from './components/Header';
 import { Sidebar, NavFeature } from './components/Sidebar';
@@ -12,6 +13,7 @@ import { TasksView } from './components/TasksView';
 import { TaskDetailPanel } from './components/TaskDetailPanel';
 import { HabitsView } from './components/HabitsView';
 import { ClockHub } from './components/ClockHub';
+import { CountdownsView } from './components/CountdownsView';
 import { EisenhowerMatrix } from './components/EisenhowerMatrix';
 import { DailyReview } from './components/DailyReview';
 import { SettingsView } from './components/SettingsView';
@@ -22,6 +24,7 @@ import { SyllabusTree } from './components/SyllabusTree';
 import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { BookmarksView } from './components/BookmarksView';
 import { NotesView } from './components/NotesView';
+import { ProjectsView } from './components/ProjectsView';
 import { HeatmapModal } from './components/HeatmapModal';
 import { NoteModal } from './components/NoteModal';
 import { ExportImportModal } from './components/ExportImportModal';
@@ -95,6 +98,11 @@ const MainAppContent: React.FC = () => {
             />
           )}
 
+          {/* Projects & Lecture Notes */}
+          {activeFeature === 'projects' && (
+            <ProjectsView />
+          )}
+
           {/* Habit Tracker */}
           {activeFeature === 'habits' && (
             <HabitsView />
@@ -103,6 +111,11 @@ const MainAppContent: React.FC = () => {
           {/* Clock Hub (Pomodoro / Focus / Stopwatch) */}
           {activeFeature === 'clock' && (
             <ClockHub />
+          )}
+
+          {/* Countdowns & Milestone Tracker */}
+          {activeFeature === 'countdowns' && (
+            <CountdownsView />
           )}
 
           {/* Roadmap (Engineering Syllabus) */}
@@ -229,7 +242,9 @@ export default function App() {
       <TasksProvider>
         <HabitsProvider>
           <ClockProvider>
-            <MainAppContent />
+            <CountdownProvider>
+              <MainAppContent />
+            </CountdownProvider>
           </ClockProvider>
         </HabitsProvider>
       </TasksProvider>

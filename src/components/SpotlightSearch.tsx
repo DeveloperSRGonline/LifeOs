@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, Calendar, CheckSquare, Flame, BookOpen, FileText, X, CornerDownLeft } from 'lucide-react';
+import { Search, Calendar, CheckSquare, Flame, BookOpen, FileText, X, CornerDownLeft, Hourglass } from 'lucide-react';
 import { useSyllabus } from '../context/SyllabusContext';
 import { NavFeature } from './Sidebar';
 
@@ -54,6 +54,7 @@ export const SpotlightSearch: React.FC<SpotlightSearchProps> = ({ isOpen, onClos
     { title: 'Task Boards', feature: 'tasks', icon: CheckSquare },
     { title: 'Habit Tracker', feature: 'habits', icon: Flame },
     { title: 'Clock Hub & Pomodoro', feature: 'clock', icon: Calendar },
+    { title: 'Countdowns & Target Events', feature: 'countdowns', icon: Hourglass },
     { title: 'Master Engineering Roadmap', feature: 'syllabus', icon: BookOpen },
     { title: 'Study Notes', feature: 'notes', icon: FileText },
   ];
